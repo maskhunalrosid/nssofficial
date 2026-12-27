@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negeri Sayur Sukomakmur</title>
+  <meta name="description" content="Negeri Sayur Sukomakmur, terasering daun bawang di lereng Gunung Sumbing, Kajoran, Magelang. Booking ojek wisata, jeep 4x4, dan tiket masuk.">
+<meta property="og:title" content="Negeri Sayur Sukomakmur">
+<meta property="og:description" content="Sunrise di atas awan, terasering daun bawang, ojek & jeep wisata lereng Sumbing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/foto-sunrise.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a class="brand" href="#beranda">
+    <img src="images/logo-1.png" alt="Logo"
+      onerror="this.src='https://cdn-icons-png.flaticon.com/512/2909/2909763.png'">
+    <b>NEGERI SAYUR SUKOMAKMUR</b>
+  </a>
+  <button id="btnMenu" aria-label="Menu">☰</button>
+</header>
+
+<!-- Menu hamburger -->
+<div id="menu" class="menu hidden">
+  <a href="#beranda">Beranda</a>
+    <a href="#paket" onclick="gantiTab('ojek')">Paket Ojek Wisata</a>
+  <a href="#paket" onclick="gantiTab('jeep')">Sewa Jeep Adventure</a>
+  <a href="#paket" onclick="gantiTab('dok')">Dokumentasi & Drone</a>
+  <a href="#booking">Booking Tiket Online</a>
+  <a href="#galeri">Pesona Alam Sukomakmur</a>
+  <a href="#lokasi">Petunjuk Arah & Lokasi</a>
+  <div class="menu-btn">
+    <a class="btn-outline" href="https://wa.me/6287718676121" target="_blank">💬 WA Admin</a>
+    <a class="btn-blue" href="#booking">Pesan Tiket</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="beranda" class="dark hero">
+
+  <div class="hero-full">
+    <img class="hero-bg" src="images/judul-2.jpg" alt="Terasering Negeri Sayur Sukomakmur"
+      onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400'">
+
+    <div class="hero-isi">
+      <span class="badge">Wisata Alam Primadona Lereng Gunung Sumbing</span>
+
+      <h1>Pesona Terasering Hijau<br>
+        <span class="grad" id="typing"></span><span class="cursor">|</span>
+      </h1>
+
+      <p>Saksikan keindahan hamparan daun bawang berundak di elevasi 1.300 mdpl. Nikmati pesona golden sunrise berlatar megah Gunung Sumbing, petualangan jeep 4x4, dan kenangan foto tak terlupakan di Magelang.</p>
+
+      <a class="btn grad-btn" href="#booking">Booking Tiket &amp; Paket Online</a>
+      <a class="btn btn-dark" href="#paket" onclick="gantiTab('jeep')">Sewa Jeep Adventure</a>
+      <a class="btn btn-dark" href="#paket" onclick="gantiTab('ojek')">Ojek Wisata</a>
+<a class="btn btn-dark" href="#paket" onclick="gantiTab('dok')">Dokumentasi</a>
+    </div>
+
+    <span class="hero-scroll">⌄</span>
+  </div>
+  <div class="stats">
+    <div><b>1.300<br>mdpl</b><small>Ketinggian Sejuk</small></div>
+    <div><b>4.9 / 5.0</b><small>1.250+ Ulasan</small></div>
+    <div><b>100%<br>Alam</b><small>Terasering Petani</small></div>
+  </div>
+
+    <!-- Cuaca Negeri Sayur Sukomakmur -->
+  <div class="cuaca" id="cuaca">
+    <div class="cuaca-atas">
+      <span id="cuacaIkon">⏳</span>
+      <div>
+        <b id="cuacaSuhu">--°C</b>
+        <small id="cuacaKondisi">Memuat cuaca Sukomakmur...</small>
+      </div>
+    </div>
+
+    <div class="cuaca-detail">
+      <span>💧<b id="cuacaLembab">--%</b><small>Kelembaban</small></span>
+      <span>🌬<b id="cuacaAngin">-- km/j</b><small>Angin</small></span>
+      <span>🌡<b id="cuacaRasa">--°C</b><small>Terasa</small></span>
+    </div>
+
+    <div class="cuaca-hari" id="cuacaHari"></div>
+
+    <small class="cuaca-sumber">
+      📍 Negeri Sayur Sukomakmur 
+    </small>
+  </div>
+
+</section>
+
+<!-- ===== PAKET (OJEK / JEEP / DOKUMENTASI) ===== -->
+<section id="paket" class="dark">
+  <span class="badge" id="paketBadge">LAYANAN RESMI PAGUYUBAN OJEK SUKOMAKMUR</span>
+  <h2 id="paketJudul">Tarif Resmi Ojek Wisata</h2>
+  <p id="paketDesc" class="muted"></p>
+
+  <div class="tabs">
+    <button data-tab="ojek" class="tab active" onclick="gantiTab('ojek')">🛵 Ojek Wisata <small>5 Paket</small></button>
+    <button data-tab="jeep" class="tab" onclick="gantiTab('jeep')">🚙 Jeep Adventure <small>6 Paket</small></button>
+    <button data-tab="dok" class="tab" onclick="gantiTab('dok')">📷 Dokumentasi</button>
+  </div>
+
+  <div class="grid" id="listPaket"></div>
+  <div class="note" id="paketNote"></div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section id="booking" class="light">
+  <span class="badge-light">BOOKING TIKET & PAKET ONLINE</span>
+  <h2>Hitung Estimasi & Pesan Tiket</h2>
+  <p>Pesan lebih awal untuk kepastian armada jeep dan pemandu. Sistem menghasilkan kode booking resmi dan rekap invoice otomatis ke WhatsApp Admin.</p>
+
+  <label>1. PILIH JENIS TIKET ATAU LAYANAN *</label>
+  <select id="layanan"></select>
+
+  <label>2. TANGGAL KUNJUNGAN *</label>
+  <input type="date" id="tanggal">
+
+  <label>3. JUMLAH ORANG / UNIT *</label>
+  <div class="qty">
+    <button type="button" onclick="ubahJumlah(-1)">−</button>
+    <input type="number" id="jumlah" value="1" min="1">
+    <button type="button" onclick="ubahJumlah(1)">+</button>
+  </div>
+
+  <label>4. DATA KONTAK PEMESAN *</label>
+  <input id="nama" placeholder="Nama Lengkap Pemesan">
+  <input id="wa" placeholder="Nomor WhatsApp Aktif (Contoh: 08123456789)" style="margin-top:10px">
+
+  <label>5. CATATAN TAMBAHAN (OPSIONAL)</label>
+  <textarea id="catatan" placeholder="Contoh: Titik kumpul jam sunrise 05.00 pagi, bawa lansia/anak-anak..."></textarea>
+
+  <div class="total-box">Estimasi Total <b id="total">Rp0</b></div>
+  <button class="btn btn-blue-full" onclick="booking()">Konfirmasi Pemesanan</button>
+  <small class="center">terhubung langsung ke WhatsApp admin</small>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section id="galeri" class="light">
+  <span class="badge-light">GALERI EKSKLUSIF</span>
+  <h2>Pesona Sudut Terindah Sukomakmur</h2>
+  <p>Setiap sudut di Negeri Sayur Sukomakmur menghadirkan pemandangan magis yang siap memanjakan mata dan kamera Anda.</p>
+  <div id="listGaleri"></div>
+</section>
+
+<!-- ===== GRAFIK PENGUNJUNG ===== -->
+<section class="light">
+  <span class="badge-light">STATISTIK KUNJUNGAN WISATAWAN</span>
+  <h2>Grafik Tren Pengunjung Sukomakmur</h2>
+  <p>Pantau pola kepadatan pengunjung agar Anda dapat memilih waktu kunjungan yang paling tenang dan nyaman.</p>
+  <div class="tabs light-tabs">
+    <button id="tabHarian" class="tab active" onclick="grafik('harian')">Tren Harian (Mingguan)</button>
+    <button id="tabBulanan" class="tab" onclick="grafik('bulanan')">Tren Bulanan (Musim)</button>
+  </div>
+  <div class="chart" id="chart"></div>
+  <small>Pencatatan Resmi Pengelola Wisata NSS Magelang • Pembaruan Berkala</small>
+
+  <div class="tips">
+    <img src="images/hero.jpg" onerror="this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1000'">
+    <div><small>TIPS WAKTU TERBAIK</small><h3>05.30 – 08.00 Pagi</h3>
+    <p>Udara sejuk 16–18°C, kabut tipis lereng pegunungan, dan pencahayaan matahari terbit yang menghasilkan foto lanskap paling jernih.</p></div>
+  </div>
+  <p><b>Hari Kerja (Senin – Jumat)</b> <span class="green">Relatif Tenang</span></p>
+  <div class="bar"><i style="width:35%;background:#10b981"></i></div>
+  <small>Sangat pas untuk berfoto santai tanpa antre di jembatan kayu.</small>
+  <p style="margin-top:14px"><b>Akhir Pekan (Sabtu – Minggu)</b> <span class="orange">Padat Pengunjung</span></p>
+  <div class="bar"><i style="width:92%;background:#f59e0b"></i></div>
+  <small>Disarankan booking sewa jeep lebih awal agar armada tidak penuh.</small>
+</section>
+
+<!-- ===== TESTIMONI ===== -->
+<section id="ulasan" class="light">
+  <span class="badge-light">TESTIMONI & PENGALAMAN WISATAWAN</span>
+  <h2>Apa Kata Mereka Tentang Sukomakmur?</h2>
+  <p>Pengalaman nyata wisatawan yang telah menjelajahi keindahan terasering lereng Gunung Sumbing.</p>
+  <button class="btn btn-blue-full" style="width:auto;padding:12px 22px" onclick="bukaModal()">✎ Tulis Ulasan Anda</button>
+
+  <div class="rating-box">
+    <h1>4.9<small>/5.0</small></h1>
+    <div class="stars">★★★★★</div>
+    <small>Berdasarkan ulasan wisatawan terverifikasi</small>
+    <div id="ratingBars"></div>
+  </div>
+  <div id="listUlasan"></div>
+</section>
+
+<!-- Modal tulis ulasan -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button class="close" onclick="tutupModal()">✕</button>
+    <h3>Tulis Ulasan Wisatawan</h3>
+    <label>NAMA LENGKAP ANDA *</label>
+    <input id="uNama" placeholder="Contoh: Rian Anggara">
+    <label>ASAL KOTA / DAERAH *</label>
+    <input id="uKota" placeholder="Contoh: Bandung, Jawa Barat">
+    <label>RATING BINTANG *</label>
+    <div class="stars pilih" id="uBintang"></div>
+    <label>CERITA PENGALAMAN & ULASAN ANDA *</label>
+    <textarea id="uTeks" placeholder="Bagikan kesan pemandangan, rute jeep, atau keramahan warga..."></textarea>
+    <button class="btn btn-blue-full" onclick="kirimUlasan()">Terbitkan Ulasan</button>
+  </div>
+</div>
+
+<!-- ===== LOKASI ===== -->
+<section id="lokasi" class="light">
+  <span class="badge-light">INFORMASI AKSES & KONTAK</span>
+  <h2>Lokasi & Layanan Informasi</h2>
+  <p>Pengelola siap membantu mengarahkan rute perjalanan, reservasi armada jeep, dan informasi kondisi cuaca harian di lokasi.</p>
+
+  <div class="info"><span>📍</span><div><b>ALAMAT LENGKAP</b><p>Dusun Naden, Sukomakmur, Kec. Kajoran, Kabupaten Magelang, Jawa Tengah 56163</p></div></div>
+  <div class="info"><span>🕐</span><div><b>JAM OPERASIONAL</b><p>05.00 - 18.00 WIB (Buka Setiap Hari)</p></div></div>
+  <div class="info"><span>💬</span><div><b>LAYANAN WHATSAPP ADMIN</b><p>+6287718676121<br><a href="https://wa.me/6287718676121" target="_blank">Kirim Pesan WhatsApp Langsung →</a></p></div></div>
+
+  <h3 style="margin:22px 0 10px">Petunjuk Menuju Lokasi</h3>
+  <p>Berada di lereng timur Gunung Sumbing, sekitar 45–60 menit perjalanan dari pusat Kota Magelang. Jalur telah beraspal dan dapat dilalui sepeda motor, mobil pribadi, maupun minibus.</p>
+  <div class="route"><b>Dari Arah Kota Magelang / Alun-alun:</b><p>Arahkan kendaraan ke Jalan Magelang - Bandongan → Windusari → Ikuti plang penunjuk arah Wisata Negeri Sayur Sukomakmur.</p></div>
+  <div class="route"><b>Dari Arah Candi Borobudur:</b><p>Menuju Salaman → Tempuran → Bandongan → Windusari (Estimasi 50 menit perjalanan dengan pemandangan perbukitan).</p></div>
+
+  <a class="btn btn-blue-full" href="https://www.google.com/maps/search/Negeri+Sayur+Sukomakmur" target="_blank">↗ Buka di Google Maps</a>
+  <button class="btn btn-outline-full" onclick="salinAlamat()">⧉ Salin Alamat</button>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="brand">
+    <img src="images/logo-1.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2909/2909763.png'">
+    <b>NEGERI SAYUR SUKOMAKMUR</b>
+  </div>
+  <div class="foot-links">
+    <a href="#galeri">Pesona Alam</a>
+    <a href="#paket" onclick="gantiTab('ojek')">Ojek Wisata</a>
+    <a href="#paket" onclick="gantiTab('jeep')">Sewa Jeep</a>
+    <a href="#booking">Booking Tiket</a>
+    <a href="#ulasan">Ulasan</a>
+  </div>
+  <p>© 2026 Pengelola Wisata Negeri Sayur Sukomakmur. Hak Cipta Dilindungi.</p>
+</footer>
+
+<!-- Tombol melayang -->
+<a class="wa-float" href="https://wa.me/6287718676121" target="_blank"><img src="https://cdn.simpleicons.org/whatsapp/ffffff" width="28" alt="WhatsApp"></a><button id="btnTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃</button>
+
+<!-- Menu bawah -->
+<nav>
+  <a href="#beranda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+    <span>Beranda</span>
+  </a>
+
+  <a href="#paket" onclick="gantiTab('ojek')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h4l2.5 8"/><path d="M13 9h3l2.5 8"/><path d="M7 6h3l1.5 3"/></svg>
+    <span>Ojek</span>
+  </a>
+
+  <a href="#booking" class="nav-utama">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+    <span>Booking</span>
+  </a>
+
+  <a href="#paket" onclick="gantiTab('jeep')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v3M20 16v3"/><path d="M3 16l1.5-6A2 2 0 0 1 6.5 8.5h11A2 2 0 0 1 19.5 10L21 16"/><path d="M3 16h18"/><circle cx="7" cy="16" r="1.6"/><circle cx="17" cy="16" r="1.6"/></svg>
+    <span>Jeep 4x4</span>
+  </a>
+
+  <a href="#lokasi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+    <span>Lokasi</span>
+  </a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
